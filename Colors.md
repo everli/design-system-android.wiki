@@ -44,3 +44,17 @@ It can be helpful when your backend provides it in data objects.
 
 `EverliColor.toResourceId()` -> used to convert to XML resource id.
 
+## ➕ Adding a new color
+
+It mainly involves following the usages mentioned above:
+1. First a new constant in `EverliCollors`
+2. Then a new resource in `colors.xml`
+3. Then a new enum value in `EverliColor`
+4. Finally make sure you also converted `EverliColor.toColor()` and `EverliColor.toResourceId()` and unit tests.
+
+## Implementation notes
+
+### Why not use `colorResource(R.color.green_100)` in `EverliColors` to use `xml` resource as single source of truth?
+
+Because `colorResource` can only be used from a `@Composable` scope, limiting the usage of `EverliColors`
+
