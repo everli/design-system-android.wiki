@@ -1,6 +1,6 @@
 # 🎨  Everli Colors
 
-Standalone colors are plain constants that be used anywhere.
+Standalone colors, plain constants that be used anywhere.
 
 <img width="732" alt="Screenshot 2022-05-25 at 23 44 57" src="https://user-images.githubusercontent.com/20892597/170363728-6080121f-2eca-4014-9766-3fa4827fab30.png">
 
@@ -54,7 +54,7 @@ It mainly involves following the usages mentioned above:
 
 ## Implementation notes
 
-### Why not use `colorResource(R.color.green_100)` in `EverliColors` to use `xml` resource as single source of truth?
+**Why not use `colorResource(R.color.green_100)` in `EverliColors` to use `xml` resource as single source of truth?**
 
 Because `colorResource` can only be used from a `@Composable` scope, limiting the usage of `EverliColors`
 
