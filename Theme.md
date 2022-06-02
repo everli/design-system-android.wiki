@@ -45,11 +45,11 @@ fun SomeRandomComponent() {
 
 **Note**: Most *(if not all)* components provided in the library, require you to have a defined `EverliTheme` to work properly.
 
-## Custom Theme
+### Custom Theme
 
 If you want to provide a custom implementation, you can just copy `DefaultTheme` components or implement your own `EverliTheme`
 
-## Copy Default Theme
+### Copy Default Theme
 
 ```kotlin
 val SupplyButtonTheme = DefaultButtonTheme.copy(
@@ -93,7 +93,7 @@ fun AppWithCustomTheme() {
 
 In the above example, we define a custom theme just for the `Button`. Note that all components of the Theme have dedicated data classes and are easily customizable via kotlin's `.copy` method as shown above.
 
-## Nesting Themes
+### Nesting Themes
 
 Another nice advantage of `Compose` is that we can nest multiple themes in the same app:
 
@@ -124,10 +124,10 @@ Notice that the second button used a different theme just for the button, all ot
 
 This can be useful if you want a particular section of the app to use a different theme (e.g. debug area).
 
-## Override material tokens
+### Override material theme
 
 Our theme extends the Material2 one, so we also allow you to pass the parameters needed to override any token.
-ℹ️ This allows to use components from both Evelri design system and Material Components
+ℹ️ This allows using components from both Everli design system and Material Components
 
 ```kotlin
 @Composable
@@ -137,11 +137,26 @@ fun EverliTheme(
   radiusTheme: RadiusTheme = EverliTheme.radius,
   iconTheme: IconTheme = EverliTheme.icon,
   textTheme: TextTheme = EverliTheme.text,
-  materialColors: Colors = MaterialTheme.colors, // ovveride material colors
-  materialTypography: Typography = MaterialTheme.typography, // ovveride material typo
-  materialShapes: Shapes = MaterialTheme.shapes, // ovveride material shapes
+  materialColors: Colors = MaterialTheme.colors, // override material colors
+  materialTypography: Typography = MaterialTheme.typography, // override material typo
+  materialShapes: Shapes = MaterialTheme.shapes, // override material shapes
   content: @Composable () -> Unit,
-) 
+) {
+  CompositionLocalProvider(
+    LocalTypography provides typography,
+    LocalButtonTheme provides buttonTheme,
+    LocalRadiusTheme provides radiusTheme,
+    LocalTextTheme provides textTheme,
+    LocalIconTheme provides iconTheme,
+  ) {
+    MaterialTheme(
+      colors = materialColors,
+      typography = materialTypography,
+      shapes = materialShapes,
+      content = content,
+    )
+  }
+}
 ```
 
 ## XML
@@ -178,6 +193,36 @@ There are some workarounds for that if needed. But currently most of the times y
 
 These tokens are then used by all `XML` compatible components such as the `EverliButtonView`, more about that in the components section.
 You can also use the tokens via the attribute syntax `android:layout_width="?attr/iconSizeSmall"`
+
+## Theme Adapter
+
+We also provide a `Theme Adapter` inspired by [Material Theme Adapter](https://github.com/material-components/material-components-android-compose-theme-adapter).
+
+The scope of the adapter is to allow generating `Compose` themes based on `XML` theme. This concept is used customize the `xml` components, more about that in the `components` section.
+
+You can create the `Compose` theme from `XML` using the `ThemeAdapter` function:
+
+```kotlin
+@Composable
+fun ThemeAdapter(
+  context: Context,
+  density: Density = Density(context),
+  content: @Composable () -> Unit,
+) {
+  val theme = EverliThemeAdapter.createFromContextTheme(context, density)
+
+  EverliTheme(
+    typography = theme.everliTypography,
+    buttonTheme = theme.buttonTheme,
+    radiusTheme = theme.radiusTheme,
+    iconTheme = theme.iconTheme,
+    textTheme = theme.textTheme,
+    content = content,
+  )
+}
+```
+
+`EverliThemeAdapter.createFromContextTheme(context, density)` will load all tokens you defined in your `theme.xml`
 
 
 
