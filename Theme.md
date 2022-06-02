@@ -123,3 +123,61 @@ fun InnerCustomTheme() {
 Notice that the second button used a different theme just for the button, all other tokens are inherited by the parent theme. Again, all this is possible thanks to `CompositionLocalProviders`
 
 This can be useful if you want a particular section of the app to use a different theme (e.g. debug area).
+
+## Override material tokens
+
+Our theme extends the Material2 one, so we also allow you to pass the parameters needed to override any token.
+ℹ️ This allows to use components from both Evelri design system and Material Components
+
+```kotlin
+@Composable
+fun EverliTheme(
+  typography: EverliTypography = EverliTheme.typography,
+  buttonTheme: ButtonTheme = EverliTheme.button,
+  radiusTheme: RadiusTheme = EverliTheme.radius,
+  iconTheme: IconTheme = EverliTheme.icon,
+  textTheme: TextTheme = EverliTheme.text,
+  materialColors: Colors = MaterialTheme.colors, // ovveride material colors
+  materialTypography: Typography = MaterialTheme.typography, // ovveride material typo
+  materialShapes: Shapes = MaterialTheme.shapes, // ovveride material shapes
+  content: @Composable () -> Unit,
+) 
+```
+
+## XML
+
+There are some limitations when it comes to `XML` and theming, it's not as flexible as the `Compose`. 
+
+By default the design system creates a `EverliTheme` that extends one of `Material2`:
+
+```xml
+<style name="EverliTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+```
+
+All tokens are available in the theme **apart from** text styles. This is a limitation. That's because behind the scenes we create a `Compose` theme based on the `XML` one, but currently there is no nice way to map `XML` text styles to `Compose` ones.
+
+There are some workarounds for that if needed. But currently most of the times you would only change the colors.
+
+**Customizing colors and dimensions:**
+
+```xml
+  <style name="Theme.DesignSystemAndroid" parent="EverliTheme">
+    <!-- Override material theme -->
+    <item name="colorPrimary">@color/purple_500</item>
+    <item name="colorPrimaryVariant">@color/purple_700</item>
+    <item name="colorOnPrimary">@color/white</item>
+
+    <!-- Everli Design system specific -->
+    <item name="buttonColorPrimaryFillBackgroundEnabled">@color/purple_100</item>
+    <item name="buttonColorPrimaryFillBackgroundPressed">@color/purple_80</item>
+    <item name="buttonColorPrimaryOutlineBackgroundPressed">@color/purple_20</item>
+    <item name="buttonColorPrimaryOutlineBorderEnabled">@color/purple_80</item>
+    <item name="buttonColorPrimaryFlatBackgroundPressed">@color/purple_20</item>
+  </style>
+```
+
+These tokens are then used by all `XML` compatible components such as the `EverliButtonView`, more about that in the components section.
+You can also use the tokens via the attribute syntax `android:layout_width="?attr/iconSizeSmall"`
+
+
+
