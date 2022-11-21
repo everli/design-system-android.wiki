@@ -1,7 +1,7 @@
 🔴 Everli Icons/Resources
 
 All resources are provided as vector drawables based (_.xml_ based on _.svg_)
-We use three different classes of _resources_:
+We use two different classes of _resources_:
 
 ## 1. Icons
 
@@ -13,18 +13,13 @@ We use three different classes of _resources_:
 <img width="563" alt="Screenshot 2022-06-02 at 15 28 35" src="https://user-images.githubusercontent.com/20892597/171629337-b13590d3-cc31-4ce6-bc3d-6e3ca2cf4888.png">
 
 
-## 3. Images
-
-<img width="853" alt="Screenshot 2022-06-02 at 15 28 39" src="https://user-images.githubusercontent.com/20892597/171629357-83f696e6-5bd7-4922-a79b-c2c3cf48acaf.png">
-
-
 ## Differences
 
-  | Icons | Logos | Images 
+  | Icons | Logos
 -- | -- | -- | --
-Size | 24x24 | Variable | Variable
-Color | Single color -> `Black100` | Some single colorSome multicolor | Multicolor
-Scope | Designed to be reused with different sizes and colors | Specific logos, can be reused | Specific illustrations
+Size | 24x24 | Variable |
+Color | Single color -> `Black100` | Some single color Some multicolor | 
+Scope | Designed to be reused with different sizes and colors | Specific logos, can be reused | 
 
 ## Compose
 
@@ -94,6 +89,23 @@ You can also avoid hardcoded sizes by using the **attributes** from the theme:
 `EverliResource.toPainter()` -> used to convert to Compose Painter.
 
 `EverliResource.toResourceId()` -> used to convert to XML resource id.
+
+## EverliResources.Images
+
+In the first iteration of the library, we had a third category of resources, `images`.
+With time we decided to remove them BUT we still left the `EverliResources.Images` as an object to allow clients to extend them:
+
+E.g. in you client app if you have an `R.drawable.img_benefit_saving`:
+
+```kotlin
+/*
+  Images are not part of the design-system but we can still extend it to use the same [EverliResources] entry point
+ */
+
+val EverliResources.Images.BenefitSaving: Painter
+  @Composable
+  get() = painterResource(id = R.drawable.img_benefit_saving)
+```
 
 ## ➕ Adding a new resource
 
