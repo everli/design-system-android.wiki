@@ -4,7 +4,7 @@
 
 ## Color 
 
-### fromHex
+### fromHex()
 
 ℹ️ This an utility method in `Color.Companion`
 
@@ -23,7 +23,7 @@ val anotherWhite = Color.fromHex("#FFFFFFFF")
 val exception = Color.fromHex("ffffff")
 ```
 
-### ifUnspecified
+### ifUnspecified()
 
 Chain colors values until a color != `Color.Unspecified` is found.
 
@@ -33,10 +33,38 @@ val color = someColor.ifUnspecified(anotherColor).ifUnspecified(someOthercolor)
 
 ## Dp 
 
-### toRoundedShape
+### toRoundedShape()
 
 Creates a `RoundedCornerShape` from a `Dp` value.
 
 ```kotlin
 val shape = 8.dp.toRoundedShape()
 ```
+
+## String
+
+### String.empty, String.whitespace, String.questionMark
+
+These are a series of extensions used to avoid using magic strings.
+
+### orEmpty()
+
+Extensions for `String?` to return `String.empty` if the source is null.
+
+```kotlin
+val someString: String? = null
+val empty = someString.orEmpty()
+```
+
+### toAnnotatedString()
+
+Used to covert a regular `String` to a `AnnotedString`.
+
+```kotlin
+val annotedString = "some string".toAnnotedString()
+```
+
+### toColor()
+
+Covert a `String?` to `Color` using [Color.fromHex()](https://github.com/everli/design-system-android/wiki/Extensions#fromhex)
+
