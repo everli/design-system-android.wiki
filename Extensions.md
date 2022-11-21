@@ -99,7 +99,7 @@ init {
 ```
 
 ```kotlin
-Using the extensions to extract `xml` theme attributes and convert them to `Compose`
+// Using the extensions to extract `xml` theme attributes and convert them to `Compose`
 
 context.obtainStyledAttributes(R.styleable.EverliTheme).use { ta ->
   val small = ta.getDp(R.styleable.EverliTheme_radiusSmall, density, DefaultRadiusTheme.small)
