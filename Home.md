@@ -8,6 +8,7 @@ The main point of interest:
 2. [Colors](https://github.com/everli/design-system-android/wiki/Colors)
 3. [Typography](https://github.com/everli/design-system-android/wiki/Typography)
 3. [Icons/Resources](https://github.com/everli/design-system-android/wiki/Icons-Resources)
+4. [Modifiers]
 
 ℹ️ Both `XML` and `Compose` are covered
 
