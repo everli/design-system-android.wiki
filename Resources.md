@@ -16,7 +16,7 @@ We use two different classes of _resources_:
 ## Differences
 
   | Icons | Logos
--- | -- | -- | --
+-- | -- | -- |
 Size | 24x24 | Variable |
 Color | Single color -> `Black100` | Some single color Some multicolor | 
 Scope | Designed to be reused with different sizes and colors | Specific logos, can be reused | 
