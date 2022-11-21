@@ -68,3 +68,42 @@ val annotedString = "some string".toAnnotedString()
 
 Covert a `String?` to `Color` using [Color.fromHex()](https://github.com/everli/design-system-android/wiki/Extensions#fromhex)
 
+## TypedArray
+
+The library provides a series of extensions to `TypedArray` to:
+1. More easily extract attributes in custom views
+2. Bridge XML theme/attributes to compose Theme
+
+The provided extensions are: `getStringOrEmpty`, `getBooleanOrTrue`, `getBooleanOrFalse`, `getResourceIdOrNull`, `getComposeColor`, `getDp`.
+
+```kotlin
+// example of usage inside a custom view `init` block
+// the extensions provide a nice way to have fallback/default values
+init {
+  context.theme.obtainStyledAttributes(
+    attrs,
+    R.styleable.EverliButtonView,
+    0, 0
+  ).apply {
+    try {
+      text = getStringOrEmpty(R.styleable.EverliButtonView_text)
+      variant = enumValueOfOrFallback(getInt(R.styleable.EverliButtonView_btnVariant, variant.ordinal), ButtonVariant.PRIMARY)
+      isButtonEnabled = getBooleanOrTrue(R.styleable.EverliButtonView_enabled)
+      useContextTheme = getBooleanOrFalse(R.styleable.EverliButtonView_useContextTheme)
+      icon = getDrawable(R.styleable.EverliButtonView_btnIcon)
+    } finally {
+      recycle()
+    }
+  }
+}
+```
+
+```kotlin
+Using the extensions to extract `xml` theme attributes and convert them to `Compose`
+
+context.obtainStyledAttributes(R.styleable.EverliTheme).use { ta ->
+  val small = ta.getDp(R.styleable.EverliTheme_radiusSmall, density, DefaultRadiusTheme.small)
+  val primary = ta.getComposeColor(R.styleable.EverliTheme_textColorPrimary, DefaultTextTheme.color.primary)
+}
+```
+
