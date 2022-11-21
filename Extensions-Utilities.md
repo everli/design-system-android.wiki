@@ -16,7 +16,7 @@ Convert a hex value string to a `Color`
 
 ```kotlin
 // valid values
-val white = Color.fromHex("#ffffff)
+val white = Color.fromHex("#ffffff")
 val anotherWhite = Color.fromHex("#FFFFFFFF")
 
 // exception
