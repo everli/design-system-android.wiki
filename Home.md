@@ -15,5 +15,5 @@
 
 ## `designsystem-utilities`
 1. [Modifiers](https://github.com/everli/design-system-android/wiki/Modifiers)
-
+2. [Compose Utilities](https://github.com/everli/design-system-android/wiki/Compose-Utilities)
 
