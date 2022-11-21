@@ -27,7 +27,7 @@ Text(
 There are 4 different modifiers for each padding direction: `paddinTop`, `paddingBottom`, `paddingStart`, `paddingEnd` and `paddingVertical`, `paddingHorizontal`.
 They are used as a shorter syntax for the regular `padding` Modifier.
 
-```
+```kotlin
 // These are equivalent
 Modifier.padding(top = 8.dp)
 Modifier.paddingTop(8.dp)
