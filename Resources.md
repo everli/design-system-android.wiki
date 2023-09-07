@@ -112,7 +112,6 @@ val EverliResources.Images.BenefitSaving: Painter
 It mainly involves following the usages mentioned above:
 1. First is importing the `svg` as vector drawable
 2. Then a new resource in `EverliResources`
-3. Then a new resource in `colors.xml`
 3. Then a new enum value in `EverliResource`
 4. Finally make sure you also converted `EverliResource.toPainter()` and `EverliResource.toResourceId()` and unit tests.
 
